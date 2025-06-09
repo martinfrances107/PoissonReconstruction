@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.0
+
+- Update parry dependency to 0.21.
+
 ## v0.3.1
 
 - Fix the extraction of a mesh from the poisson reconstruction.

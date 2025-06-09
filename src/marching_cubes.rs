@@ -45,7 +45,7 @@ impl MeshBuffers {
             .chunks_exact(3)
             .map(|i| [i[0], i[1], i[2]])
             .collect();
-        (!idx.is_empty()).then(|| TriMesh::with_flags(self.vertices.clone(), idx, flags))
+        TriMesh::with_flags(self.vertices.clone(), idx, flags).ok()
     }
 }
 
