@@ -57,6 +57,7 @@ impl PoissonReconstruction {
     ///   value). Higher values increases computation times.
     /// - `max_relaxation_iters`: the maximum number of iterations for the internal
     ///   conjugate-gradient solver. Values around `10` should be enough for most cases.
+    #[must_use]
     pub fn from_points_and_normals(
         points: &[Point3<Real>],
         normals: &[Vector3<Real>],
@@ -125,11 +126,13 @@ impl PoissonReconstruction {
     }
 
     /// The domain where the surface’s implicit function is defined.
+    #[must_use]
     pub fn aabb(&self) -> &Aabb {
         self.layers.last().unwrap().cells_qbvh.root_aabb()
     }
 
     /// Does the given AABB intersect any of the smallest grid cells of the reconstruction?
+    #[must_use]
     pub fn leaf_cells_intersect_aabb(&self, aabb: &Aabb) -> bool {
         let mut intersections = vec![];
         self.layers
@@ -143,6 +146,7 @@ impl PoissonReconstruction {
     /// Evaluates the value of the implicit function at the given 3D point.
     ///
     /// In order to get a meaningful value, the point must be located inside of [`Self::aabb`].
+    #[must_use]
     pub fn eval(&self, pt: &Point3<Real>) -> Real {
         let mut result = 0.0;
 
@@ -156,6 +160,7 @@ impl PoissonReconstruction {
     /// Evaluates the value of the implicit function’s gradient at the given 3D point.
     ///
     /// In order to get a meaningful value, the point must be located inside of [`Self::aabb`].
+    #[must_use]
     pub fn eval_gradient(&self, pt: &Point3<Real>) -> Vector3<Real> {
         let mut result = Vector3::zeros();
 
@@ -169,18 +174,21 @@ impl PoissonReconstruction {
     /// Reconstructs a mesh from this implicit function using a simple marching-cubes, extracting
     /// the isosurface at 0.
     #[deprecated = "use `reconstruct_mesh_buffers` or `reconstruct_trimesh` instead"]
+    #[must_use]
     pub fn reconstruct_mesh(&self) -> Vec<Point3<Real>> {
         self.reconstruct_mesh_buffers().result_as_triangle_soup()
     }
 
     /// Reconstructs a `TriMesh` from this implicit function using a simple marching-cubes, extracting
     /// the isosurface at 0.
+    #[must_use]
     pub fn reconstruct_trimesh(&self, flags: TriMeshFlags) -> Option<TriMesh> {
         self.reconstruct_mesh_buffers().result(flags)
     }
 
     /// Reconstructs a mesh from this implicit function using a simple marching-cubes, extracting
     /// the isosurface at 0.
+    #[must_use]
     pub fn reconstruct_mesh_buffers(&self) -> MeshBuffers {
         let mut result = MeshBuffers::default();
         let mut visited = HashMap::new();

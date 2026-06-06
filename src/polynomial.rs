@@ -17,7 +17,7 @@ impl TriQuadraticBspline {
         let mut result = 1.0;
 
         for i in 0..3 {
-            result *= eval_bspline(pt[i], self.center[i], self.width)
+            result *= eval_bspline(pt[i], self.center[i], self.width);
         }
 
         result

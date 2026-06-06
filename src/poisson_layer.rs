@@ -147,8 +147,8 @@ impl PoissonLayer {
         Self {
             grid,
             cells_qbvh,
-            ordered_nodes,
             grid_node_idx,
+            ordered_nodes,
             node_weights,
         }
     }

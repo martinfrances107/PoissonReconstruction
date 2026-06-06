@@ -84,7 +84,7 @@ impl<T> HGrid<T> {
     /// Inserts the given `element` into the cell containing the given `point`.
     pub fn insert(&mut self, point: &Point3<Real>, element: T) {
         let key = self.key(point);
-        self.cells.entry(key).or_insert_with(Vec::new).push(element)
+        self.cells.entry(key).or_default().push(element);
     }
 
     /// Returns the element attached to the cell containing the given `point`.

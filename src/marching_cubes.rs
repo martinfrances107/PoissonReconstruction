@@ -19,16 +19,19 @@ pub struct MeshBuffers {
 
 impl MeshBuffers {
     /// The mesh’s index buffer.
+    #[must_use]
     pub fn indices(&self) -> &[u32] {
         &self.indices
     }
 
     /// The mesh’s vertex buffer.
+    #[must_use]
     pub fn vertices(&self) -> &[Point3<f64>] {
         &self.vertices
     }
 
     /// Return the results as a soup of triangle, with duplicated vertices.
+    #[must_use]
     pub fn result_as_triangle_soup(&self) -> Vec<Point3<f64>> {
         self.indices
             .iter()
@@ -39,6 +42,7 @@ impl MeshBuffers {
     /// Constructs a `TriMesh` from this buffer.
     ///
     /// The result is `None` if the index buffer of `self` is empty.
+    #[must_use]
     pub fn result(&self, flags: TriMeshFlags) -> Option<TriMesh> {
         let idx: Vec<_> = self
             .indices
@@ -179,14 +183,14 @@ pub(crate) fn march_cube_idx(
         let local_corner_1 = INDEX_TO_VERTEX[v1 as usize];
 
         let eid0 = [
-            first_corner_cell_key[0] + local_corner_0[0] as i32,
-            first_corner_cell_key[1] + local_corner_0[1] as i32,
-            first_corner_cell_key[2] + local_corner_0[2] as i32,
+            first_corner_cell_key[0] + i32::from(local_corner_0[0]),
+            first_corner_cell_key[1] + i32::from(local_corner_0[1]),
+            first_corner_cell_key[2] + i32::from(local_corner_0[2]),
         ];
         let eid1 = [
-            first_corner_cell_key[0] + local_corner_1[0] as i32,
-            first_corner_cell_key[1] + local_corner_1[1] as i32,
-            first_corner_cell_key[2] + local_corner_1[2] as i32,
+            first_corner_cell_key[0] + i32::from(local_corner_1[0]),
+            first_corner_cell_key[1] + i32::from(local_corner_1[1]),
+            first_corner_cell_key[2] + i32::from(local_corner_1[2]),
         ];
 
         let edge_key = SortedPair::new(eid0, eid1);
@@ -229,9 +233,9 @@ fn lerp_vertices(va: &[u8; 3], vb: &[u8; 3], fa: Real, fb: Real, isoval: Real) -
     };
 
     Point3::new(
-        va[0] as Real + (vb[0] as Real - va[0] as Real) * t,
-        va[1] as Real + (vb[1] as Real - va[1] as Real) * t,
-        va[2] as Real + (vb[2] as Real - va[2] as Real) * t,
+        Real::from(va[0]) + (Real::from(vb[0]) - Real::from(va[0])) * t,
+        Real::from(va[1]) + (Real::from(vb[1]) - Real::from(va[1])) * t,
+        Real::from(va[2]) + (Real::from(vb[2]) - Real::from(va[2])) * t,
     )
 }
 

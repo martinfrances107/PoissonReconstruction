@@ -3,6 +3,8 @@ Rust implementation of the [Screened poisson reconstruction](https://www.cs.jhu.
 by Kazhdan and Hoppe.
 */
 
+#![warn(clippy::pedantic)]
+#![warn(clippy::perf)]
 #![allow(clippy::type_complexity, clippy::too_many_arguments)]
 #![warn(missing_docs)]
 
