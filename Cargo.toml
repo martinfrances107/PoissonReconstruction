@@ -22,6 +22,7 @@ itertools = "0.14"
 fnv = "1"
 
 [dev-dependencies]
-bevy = "0.15"
-bevy_panorbit_camera = "0.22"
+bevy = "0.18"
+bevy_mesh = "0.18.1"
+bevy_panorbit_camera = "0.34"
 ply-rs = "0.1"
